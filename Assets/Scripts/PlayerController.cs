@@ -30,6 +30,10 @@ public class PlayerController : MonoBehaviour
 
     public AudioClip win;
 
+    public AudioClip explosion;
+
+    public Transform explosionEffect;
+
     private AudioSource audioSource;
 
     // Start is called before the first frame update.
@@ -78,9 +82,13 @@ public class PlayerController : MonoBehaviour
             //Destro the current object
             Destroy(gameObject);
 
+            collision.gameObject.GetComponentInChildren<Animator>().SetFloat("speed_f", 0);
+
             //Update the winText to display "You Lose!"
             winTextObject.gameObject.SetActive(true);
             winTextObject.GetComponent<TextMeshProUGUI>().text = "You Lose!";
+
+            
         }
     }
 
@@ -118,6 +126,8 @@ public class PlayerController : MonoBehaviour
             // Display the win text.
             winTextObject.SetActive(true);
             Destroy(GameObject.FindGameObjectWithTag("Enemy"));
+            Instantiate(explosionEffect, GameObject.FindGameObjectWithTag("Enemy").transform.position, GameObject.FindGameObjectWithTag("Enemy").transform.rotation);
+            audioSource.PlayOneShot(explosion, 1.0f);
             
             // Play the win sound effect.
             if (audioSource != null)
